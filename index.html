@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CardNova | Collectible Trading Cards & Custom Card Designs</title>
+<meta name="description" content="We offer a wide variety of collectible trading cards and custom card designs.">
+<style>
+:root{--ink:#08060f;--panel:#15102a;--pink:#ff2d9b;--cyan:#2de2e6;--violet:#a24bff;--muted:#b7a9d6}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ink);color:#fff;font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+header{position:sticky;top:0;z-index:10;background:rgba(8,6,15,.85);backdrop-filter:blur(12px);border-bottom:1px solid #2a1c4e}
+.nav{display:flex;align-items:center;gap:26px;height:68px}
+.logo{font-weight:800;font-size:22px;letter-spacing:.06em;background:linear-gradient(120deg,var(--pink),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+.nav a:not(.logo){color:var(--muted);font-size:14px}
+.nav a:not(.logo):hover{color:var(--cyan)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 22px;border-radius:999px;font-weight:700;font-size:14px;transition:.2s;border:0;cursor:pointer}
+.btn-primary{background:linear-gradient(120deg,var(--pink),var(--violet));box-shadow:0 0 22px rgba(255,45,155,.35);color:#fff}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 0 30px rgba(255,45,155,.55)}
+.btn-ghost{border:1px solid var(--cyan);color:var(--cyan)}
+.hero{padding:96px 0 76px;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:-40% 40% 40% -20%;background:radial-gradient(circle,rgba(162,75,255,.22),transparent 65%);pointer-events:none}
+.hero h1{font-size:clamp(48px,9vw,96px);line-height:.95;margin:0 0 18px;letter-spacing:-.03em}
+.grad{background:linear-gradient(120deg,var(--pink),var(--violet),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{max-width:720px;color:#cfc3e8;font-size:18px}
+.cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
+.tag{display:inline-block;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--cyan);border:1px solid rgba(45,226,230,.4);padding:7px 14px;border-radius:999px;margin-bottom:22px}
+section{padding:64px 0;border-top:1px solid #1d1538}
+h2{font-size:clamp(28px,4vw,42px);margin:0 0 10px}
+.sub{color:var(--muted);margin:0 0 34px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.card{background:linear-gradient(160deg,#1a1238,#100b22);border:1px solid #34255e;border-radius:18px;padding:26px}
+.card h3{margin:0 0 8px;font-size:20px}
+.card p{color:var(--muted);margin:0}
+.showcase{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.deck{position:relative;height:360px;display:flex;align-items:center;justify-content:center}
+.deck i{position:absolute;width:220px;height:310px;border-radius:18px;border:1px solid rgba(255,255,255,.2);background:linear-gradient(160deg,#2a1a52,#7b2c8e 55%,#ff6fa8);box-shadow:0 20px 50px rgba(0,0,0,.6)}
+.deck i:nth-child(1){transform:rotate(-12deg) translate(-30px,14px)}
+.deck i:nth-child(2){transform:rotate(8deg) translate(30px,4px)}
+.deck i:nth-child(3){transform:rotate(0deg);background:linear-gradient(160deg,#100b22,#241848);display:grid;place-items:center;font-style:normal;font-weight:800;font-size:26px;letter-spacing:.12em;color:var(--cyan)}
+.price{font-size:34px;font-weight:800;color:var(--pink);margin:14px 0 4px}
+.note{font-size:13px;color:#8f80b5}
+footer{padding:38px 0;border-top:1px solid #1d1538;color:var(--muted);font-size:14px}
+.f{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:center}
+.gate{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 35%,#1a1238,#07060f 70%);padding:24px}
+.gate-card{max-width:520px;width:100%;background:#120c26;border:1px solid #3a2a66;border-radius:22px;padding:38px;text-align:center;box-shadow:0 24px 70px rgba(0,0,0,.6)}
+.gate-card .gm{font-size:34px;font-weight:800;letter-spacing:.12em;background:linear-gradient(120deg,var(--pink),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+.gate-card h2{margin:18px 0 10px}
+.gate-card p{color:var(--muted)}
+.gate-actions{display:flex;flex-direction:column;gap:12px;margin-top:24px}
+.gate-exit{background:none;border:0;color:var(--muted);cursor:pointer;font-size:14px}
+.gate-exit:hover{color:var(--cyan)}
+@media(max-width:760px){.showcase{grid-template-columns:1fr}.deck{height:300px}.hero{padding:64px 0 52px}}
+</style>
+</head>
+<body>
+<div class="gate" id="gate">
+ <div class="gate-card">
+  <div class="gm">CardNova</div>
+  <h2>Classified — 18+ only</h2>
+  <p>This site contains mature collectible artwork. Confirm you are 18 or older to continue.</p>
+  <div class="gate-actions">
+   <button class="btn btn-primary" onclick="enterSite()">I'm 18 or older — Enter</button>
+   <button class="gate-exit" onclick="exitSite()">Exit — I'm under 18</button>
+  </div>
+ </div>
+</div>
+<header><div class="wrap nav"><a class="logo" href="#top">CardNova</a><a href="#set">The set</a><a href="#about">About</a><a class="btn btn-primary" href="https://discord.gg/bqjgbKyEq" target="_blank" rel="noopener noreferrer">Join Discord</a></div></header>
+<main id="top">
+<div class="wrap hero"><span class="tag">Collectible trading cards & custom designs</span><h1>Your next<br><span class="grad">grail card.</span></h1><p>We offer a wide variety of collectible trading cards and custom card designs! Have an idea? Let us know—we're here to support you. Wholesale buyers, resellers, and business partners are always welcome. Let's work together, grow together, and create something amazing! 🤝🔥</p><div class="cta"><a class="btn btn-primary" href="https://discord.gg/bqjgbKyEq" target="_blank" rel="noopener noreferrer">Join our Discord</a><a class="btn btn-ghost" href="#set">See the set</a></div></div>
+<section id="set"><div class="wrap showcase"><div class="deck"><i></i><i></i><i>CN</i></div><div><span class="tag">Available now</span><h2>卡牌定制 1</h2><p class="sub">Custom Card Set 01 — a collectible set printed with care. Send your idea on Discord and we will make it real.</p><div class="price">$17 <span style="font-size:16px;color:var(--muted)">/ set</span></div><p class="note">Sample mockup shown. Full artwork is shared with buyers inside Discord.</p><div class="cta"><a class="btn btn-primary" href="https://discord.gg/bqjgbKyEq" target="_blank" rel="noopener noreferrer">Order on Discord</a></div></div></div></section>
+<section id="about"><div class="wrap"><h2>What we do</h2><p class="sub">From one-off custom art to wholesale runs.</p><div class="grid"><div class="card"><h3>Collectible sets</h3><p>Ready-made card sets for collectors and resellers.</p></div><div class="card"><h3>Custom designs</h3><p>Give us your character, pose and style — we print it.</p></div><div class="card"><h3>Wholesale</h3><p>Business partners welcome. Let's grow together.</p></div></div></div></section>
+</main>
+<footer><div class="wrap f"><span><strong style="color:#fff">CardNova</strong> · Collectible cards & custom designs</span><span><a href="https://discord.gg/bqjgbKyEq" style="color:var(--cyan)">Discord</a> · © 2026 CardNova</span></div></footer>
+<script>
+(function(){var g=document.getElementById('gate');try{if(localStorage.getItem('cardnova_age_ok')==='1'){g.style.display='none';return;}}catch(e){}g.style.display='flex';})();
+function enterSite(){try{localStorage.setItem('cardnova_age_ok','1')}catch(e){}document.getElementById('gate').style.display='none';}
+function exitSite(){window.location.href='https://www.google.com';}
+</script>
+</body>
+</html>
